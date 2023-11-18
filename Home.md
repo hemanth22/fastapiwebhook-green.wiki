@@ -9,21 +9,21 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   namespace: bitroid-dev
-  name: fastapiwebhook-blue
+  name: fastapiwebhook-green
   annotations: {}
 spec:
   selector:
     matchLabels:
-      app: fastapiwebhook-blue
+      app: fastapiwebhook-green
   replicas: 2
   template:
     metadata:
       labels:
-        app: fastapiwebhook-blue
+        app: fastapiwebhook-green
     spec:
       containers:
         - name: container
-          image: 'quay.io/hemanth22/fastapiwebhook-blue:latest'
+          image: 'quay.io/hemanth22/fastapiwebhook-green:latest'
           ports:
             - containerPort: 8080
               protocol: TCP
@@ -43,11 +43,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: fastapiwebhook-blue
+  name: fastapiwebhook-green
   namespace: bitroid-dev
 spec:
   selector:
-    app: fastapiwebhook-blue
+    app: fastapiwebhook-green
   ports:
     - protocol: TCP
       port: 8000
@@ -60,13 +60,13 @@ spec:
 kind: Route
 apiVersion: route.openshift.io/v1
 metadata:
-  name: fastapiwebhook-blue
+  name: fastapiwebhook-green
   namespace: bitroid-dev
   labels: {}
 spec:
   to:
     kind: Service
-    name: fastapiwebhook-blue
+    name: fastapiwebhook-green
   tls: {}
   path: /
   port:
