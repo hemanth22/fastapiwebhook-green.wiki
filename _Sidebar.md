@@ -11,13 +11,13 @@ spec:
   to:
     kind: Service
     name: fastapiwebhook-blue
-    weight: 0
-  tls: {}
-  path: /
-  port:
-    targetPort: 8000
+    weight: 100
   alternateBackends:
-    - weight: 100
+    - weight: 0
       kind: Service
       name: fastapiwebhook-green
+  port:
+    targetPort: 8000
+  tls: {}
+  path: /
 ```
